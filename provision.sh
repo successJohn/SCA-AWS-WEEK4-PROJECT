@@ -1,6 +1,7 @@
 #!/bin/bash
 
 sudo apt update -y
+sudo apt upgrade -y
 
 if command -v docker &> /dev/null; then
     echo "Docker is installed: $(docker --version)"
@@ -27,6 +28,8 @@ EOF
     sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 fi
 
+# Check if docker compose is installed; If it is not, it installs docker compose
+
 if  command -v docker-compose &> /dev/null
 then
     echo "Docker Compose already installed"
@@ -34,7 +37,7 @@ else
     sudo apt install docker-compose-plugin -y
 fi
 
-# Install AWS CLI
+# Install AWS CLI if it does not exist
 
 if command -v aws &> /dev/null
 then 
@@ -60,8 +63,11 @@ if mountpoint -q /mnt/mysql-data; then
     echo "Volume already mounted at /mnt/mysql-data"
 else
     echo "Mounting volume..."
+
+    #Format the EBS volume
+    sudo mkfs -t ext4 /dev/nvme1n1
     sudo mkdir -p /mnt/mysql-data
-    sudo mount /dev/xvdf /mnt/mysql-data
+    sudo mount /dev/nvme1n1 /mnt/mysql-data
     echo "Volume mounted successfully"
 fi
 

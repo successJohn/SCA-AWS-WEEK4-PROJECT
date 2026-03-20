@@ -23,7 +23,7 @@ fi
 
 # Step 2: Upload to S3 bucket
 echo "Uploading to S3..."
-aws s3 cp $BACKUP_FILE s3://wordpress-backup-fawzee-2026/
+aws s3 cp $BACKUP_FILE s3://wordpress-backup-success-2026/
 
 # Stop script if upload failed
 if [ $? -ne 0 ]; then
@@ -33,7 +33,7 @@ fi
 
 # Step 3: Confirmation message
 echo "Backup uploaded to S3:"
-echo "s3://wordpress-backup-fawzee-2026/$BACKUP_FILE"
+echo "s3://wordpress-backup-success-2026/$BACKUP_FILE"
 
 # Step 4: Clean up local file
 rm -f $BACKUP_FILE
