@@ -26,6 +26,13 @@ EOF
 
     # Install Docker + Docker Compose
     sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+
+     # Add docker user to docker group 
+    sudo usermod -aG docker ubuntu
+
+      # Enable and start Docker
+    sudo systemctl enable docker
+    sudo systemctl start docker
 fi
 
 # Check if docker compose is installed; If it is not, it installs docker compose
@@ -80,4 +87,3 @@ sudo chmod 755 /mnt/mysql-data
 
 
 echo "Provisioning Complete!...."
-
